@@ -3,7 +3,7 @@
 Understand the problem: who struggles to schedule across timezones, and why.
 
 ## Contents
-Nothing here yet.
+- problem.md: Problem statement.
 
 ## Status
-Not started. Tracked in the [Phase 1 milestone](https://github.com/khunz/meeting-planner/milestone/2).
+In progress. Tracked in the [Phase 1 milestone](https://github.com/khunz/meeting-planner/milestone/2).
