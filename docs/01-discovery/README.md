@@ -9,4 +9,4 @@ Understand the problem: who struggles to schedule across timezones, and why.
 
 ## Status
 
-In progress. Tracked in the [Phase 1 milestone](https://github.com/khunz/meeting-planner/milestone/2).
+Complete. Tracked in the [Phase 1 milestone](https://github.com/khunz/meeting-planner/milestone/2).
