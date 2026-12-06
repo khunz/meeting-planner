@@ -3,7 +3,7 @@
 Set a project scope of work for what the product needs to do.
 
 ## Contents
-Nothing here yet.
+user_stories.md: A list of user stories and acceptance criteria for the application.
 
 ## Status
-Not started. Tracked in the [Phase 2 milestone](https://github.com/khunz/meeting-planner/milestone/3).
+In progress. Tracked in the [Phase 2 milestone](https://github.com/khunz/meeting-planner/milestone/3).
