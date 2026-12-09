@@ -2,6 +2,7 @@
 
 Stories are grouped under one epic, the core job of the tool. Each story
 has an ID so issues, pull requests and the test plan can refer to it.
+Priorities are in [priorities.md](priorities.md).
 
 ## Epic: Find a meeting time across timezones
 
@@ -36,8 +37,8 @@ so that I do not need to scroll through a long list to enter the location.
 - Given I'm in a location field, when I type "lon", "LON" or "Lon", then the same matching suggestions appear.
 - Given I'm in a location field, when I type "york", then locations containing "york" e.g. "New York" appear as suggestions.
 - Given suggestions are showing, when I click "London", then "London" is filled into the location field.
-- Given suggestions are showing, when I use the up and down arrow keys on my keyboard, then the suggestion highlight moves in the corresponding direction.
-- Given a suggestion is highlighted, when I hit the 'enter' key on my keyboard, then the highlighted location is filled into the location field.
+
+Note: keyboard navigation of the suggestions is split out as US-10.
 
 ---
 
@@ -86,15 +87,12 @@ so that I can plan a meeting on a day other than today.
 #### Acceptance criteria
 
 - Given that the page has loaded for the first time, when I look at it, then the current date in my location is pre-filled in the date field.
-- Given that the date field is visible, when I look at it, then the date is in the format YYYY-MM-DD.
 - Given that the date field is visible, when I click on it, then a calendar pop-up appears from which I can select the date.
 - Given that the calendar pop-up is available, when I select a specific date, then the date is filled into the date field.
-- Given the date field is focused, when I press Enter, then the calendar opens, the arrow keys move between days, and Enter selects the highlighted day.
-- Given I select a date in the past, when the date is filled in, then a warning tells me the date is in the past, and the table can still be shown.
-- Given the date field is visible, when I try to type into it, then nothing is entered; dates can only be chosen from the calendar.
-- Given a date is set, when I try to clear the field, then it keeps its current date.
+- Given the date field is focused, when I use only the keyboard, then I can open the calendar and choose a date.
+- Given I select a date in the past, when I click 'show table', then the table is shown.
 
-Note: dates are shown as YYYY-MM-DD to avoid ambiguity between local formats (e.g. 06/12 vs 12/06). Typing is disabled and the field can't be cleared, so the date is always valid. Past dates are allowed, with a warning.
+Note: past dates are allowed. The past-date warning is split out as US-11, and the stricter date format and input rules as US-12.
 
 ---
 
@@ -107,8 +105,7 @@ so that I can compare times without working out offsets myself.
 #### Acceptance criteria
 
 - Given at least one location is filled, when I click 'show table', then a table appears with a UTC column followed by one column per filled location, in the order they were entered.
-- Given the table is showing, when I look at the column headers, then each location column shows its location name and UTC offset, e.g. "Kolkata (UTC+5:30)".
-- Given a location observes daylight saving, when I look at its header, then the offset shown is the one in effect on the selected date, e.g. New York shows UTC-5 in December and UTC-4 in July.
+- Given the table is showing, when I look at the column headers, then each location column is labelled with its location name.
 - Given the table is showing, when I look at the rows, then there are 24 rows, one per hour, starting at 00:00 on the selected date in the first filled location.
 - Given Location 1 is blank and Location 2 is filled, when I click 'show table', then the table is anchored to Location 2.
 - Given the table is showing, when I look at any location's cell, then it shows the weekday and time in that location for that row's moment.
@@ -116,7 +113,7 @@ so that I can compare times without working out offsets myself.
 - Given the selected date includes a daylight saving change in any location, when I look at that location's column, then the times reflect the change.
 - Given a table is already showing, when I change an input and click 'show table' again, then the old table is replaced, not duplicated.
 
-Note: the table is anchored to whichever filled location comes first, so its column always reads 00:00 to 23:00 on the selected date.
+Note: the table is anchored to whichever filled location comes first, so its column always reads 00:00 to 23:00 on the selected date. UTC offsets in the headers are split out as US-13.
 
 ---
 
@@ -165,3 +162,75 @@ so that I can fix it without guessing.
 - Given an error message is showing, when I fix the input and click 'show table', then the message disappears and the table is shown.
 - Given the same location is entered in two fields, when I click 'show table', then it appears once in the table.
 - Given an error message appears, when I'm using a screen reader, then the message is announced.
+
+---
+
+### US-10: Navigate location suggestions with the keyboard
+
+As someone who uses the keyboard to fill in forms,
+I want to move through location suggestions and pick one without a mouse,
+so that I can enter locations quickly and without a pointing device.
+
+#### Acceptance criteria
+
+- Given suggestions are showing, when I use the up and down arrow keys on my keyboard, then the suggestion highlight moves in the corresponding direction.
+- Given a suggestion is highlighted, when I hit the 'enter' key on my keyboard, then the highlighted location is filled into the location field.
+
+---
+
+### US-11: Be warned when the date is in the past
+
+As someone planning a meeting,
+I want to be told when the date I've picked has already passed,
+so that I don't plan a meeting on the wrong day by mistake.
+
+#### Acceptance criteria
+
+- Given I select a date in the past, when the date is filled in, then a warning tells me the date is in the past.
+- Given a past-date warning is showing, when I select today or a future date, then the warning disappears.
+
+---
+
+### US-12: Use an unambiguous, always-valid date
+
+As someone planning a meeting across countries,
+I want the date shown in one unambiguous format and always set to a valid date,
+so that there's no confusion about which day I've chosen.
+
+#### Acceptance criteria
+
+- Given that the date field is visible, when I look at it, then the date is in the format YYYY-MM-DD.
+- Given the date field is visible, when I try to type into it, then nothing is entered; dates can only be chosen from the calendar.
+- Given a date is set, when I try to clear the field, then it keeps its current date.
+- Given the date field is focused, when I press Enter, then the calendar opens, the arrow keys move between days, and Enter selects the highlighted day.
+
+Note: dates are shown as YYYY-MM-DD to avoid ambiguity between local formats (e.g. 06/12 vs 12/06). The browser's native date field does none of the above, so this needs a custom date picker.
+
+---
+
+### US-13: See each location's UTC offset
+
+As someone planning a meeting,
+I want each location's UTC offset shown in its column header,
+so that I can see how far apart the locations are at a glance.
+
+#### Acceptance criteria
+
+- Given the table is showing, when I look at the column headers, then each location column shows its location name and UTC offset, e.g. "Kolkata (UTC+5:30)".
+- Given a location observes daylight saving, when I look at its header, then the offset shown is the one in effect on the selected date, e.g. New York shows UTC-5 in December and UTC-4 in July.
+
+---
+
+### US-14: Choose locations by city name
+
+As someone planning a meeting,
+I want to pick locations by city name rather than timezone name,
+so that I don't need to know which timezone each city is in.
+
+#### Acceptance criteria
+
+- Given I'm in a location field, when suggestions appear, then they show city names (e.g. "Mumbai") rather than timezone identifiers (e.g. "Asia/Kolkata").
+- Given I select a city, when I click 'show table', then the table uses that city's timezone.
+- Given the table is showing, when I look at the column headers, then they show the city names I picked.
+
+Note: the browser only knows timezone names, not cities, so this needs a city-to-timezone list. Grouping cities by continent is a later improvement.
